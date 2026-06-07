@@ -1,0 +1,21 @@
+<app-header title="Login"></app-header>
+<ion-content>
+  <div class="d-flex-center">
+    <form [formGroup]="form" class="auth-form" (ngSubmit)="submit()" (keypress.enter)="submit()">
+      <app-logo></app-logo>
+      <app-custom-input autocomplete="email" icon="mail-outline" [control]="form.controls.email" type="email"
+        label="Correo Electrónico"></app-custom-input>
+      <app-custom-input autocomplete="password" icon="lock-closed-outline" [control]="form.controls.password"
+        type="password" label="Contraseña"></app-custom-input>
+      <p class="ion-text-end" routerLink="forgot-password">Olvidaste tu contraseña?</p>
+      <ion-button expand="block" mode="ios" class="submit" type="submit" [disabled]="form.invalid">
+        Ingresar
+        <ion-icon slot="end" name="log-in-outline"></ion-icon>
+      </ion-button>
+      <ion-button expand="block" mode="ios" class="ion-margin-top" routerLink="sign-up">
+        Regístrate
+        <ion-icon slot="end" name="person-add-outline"></ion-icon>
+      </ion-button>
+    </form>
+  </div>
+</ion-content>
